@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis Hand</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#111;color:#eee;text-align:center}
+button{font-size:18px;padding:12px 18px;margin:4px;border:0;border-radius:10px;background:#2b7fff;color:#fff}
+video{width:100%;max-width:480px;border-radius:12px;transform:scaleX(-1)}
+</style></head><body>
+<h2>Jarvis Hand</h2>
+<button id="connect">Connect</button><button id="start">Start camera</button>
+<p id="status">Not connected</p>
+<video id="video" playsinline muted></video>
+<p id="values"></p>
+<script type="module" src="app.js"></script>
+</body></html>
