@@ -57,7 +57,7 @@ async function track() {
     });
     const out = held = smooth.map((v, i) =>
       v < 12 ? 0 : v > 168 ? 180 : Math.abs(v - held[i]) > 8 ? Math.round(v) : held[i]);
-    $("values").textContent = out.join("  ");
+    $("values").replaceChildren(...out.map(n => Object.assign(document.createElement("span"), { textContent: n })));
     if (channel && !busy && now - lastSent > 80) {
       busy = true; lastSent = now;
       channel.writeValueWithoutResponse(new Uint8Array(out))
