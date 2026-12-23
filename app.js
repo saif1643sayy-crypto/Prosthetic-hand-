@@ -45,6 +45,8 @@ function bend(p, a, b, c, d) {
 const FINGERS = [[[2,3,3,4],10,60], [[5,6,6,8],10,140], [[9,10,10,12],10,140],
                  [[13,14,14,16],10,140], [[17,18,18,20],10,130]];
 
+let held = [0,0,0,0,0];
+
 async function track() {
   const now = performance.now();
   const p = detector.detectForVideo($("video"), now).worldLandmarks[0];
@@ -53,7 +55,8 @@ async function track() {
       const a = Math.max(0, Math.min(1, (bend(p, ...j) - open) / (shut - open))) * 180;
       return 0.6 * smooth[i] + 0.4 * a;
     });
-    const out = smooth.map(Math.round);
+    const out = held = smooth.map((v, i) =>
+      v < 12 ? 0 : v > 168 ? 180 : Math.abs(v - held[i]) > 8 ? Math.round(v) : held[i]);
     $("values").textContent = out.join("  ");
     if (channel && !busy && now - lastSent > 80) {
       busy = true; lastSent = now;
