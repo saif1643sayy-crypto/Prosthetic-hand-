@@ -1,5 +1,5 @@
 const CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-const CACHE = "jarvis-v3";
+const CACHE = "jarvis-v6";
 const FILES = ["./", "index.html", "app.js", "manifest.json", "icon-192.png", "icon-512.png",
   CDN + "/vision_bundle.mjs",
   CDN + "/wasm/vision_wasm_internal.js", CDN + "/wasm/vision_wasm_internal.wasm",

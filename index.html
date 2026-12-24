@@ -16,11 +16,12 @@ header p{margin:4px 0 20px;opacity:.85}
 .view span{position:absolute;inset:0;display:grid;place-content:center;padding:24px;opacity:.75}
 video{position:relative;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #status{background:var(--panel);border-left:4px solid var(--amber);border-radius:8px;padding:12px;text-align:left}
-.fingers,#values{display:grid;grid-template-columns:repeat(5,1fr);margin:0}
+.fingers,#values{display:grid;grid-template-columns:repeat(6,1fr);margin:0}
 .fingers{font-size:.85rem;opacity:.8}
 #values{min-height:1.6em;font-size:1.5rem;font-weight:bold;color:var(--amber)}
 .actions{display:flex;gap:12px;margin-top:16px}
 button{flex:1;padding:16px;font:bold 1.05rem inherit;font-family:inherit;border-radius:40px;border:2px solid var(--cyan);cursor:pointer}
+#lock{background:var(--amber);border-color:var(--amber);color:var(--deep)}
 #connect{background:transparent;color:var(--cyan)}
 #start{background:var(--cyan);color:var(--deep)}
 button:disabled{opacity:.5}
@@ -29,9 +30,10 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 <header><h1>Jarvis Hand</h1><p>Move your hand, and the prosthetic follows.</p></header>
 <div class="view"><span>Tap “Start camera” and show your hand</span><video id="video" playsinline muted></video></div>
 <p id="status" role="status">Not connected</p>
-<div class="fingers"><div>Thumb</div><div>Index</div><div>Middle</div><div>Ring</div><div>Little</div></div>
+<div class="fingers"><div>Thumb</div><div>Index</div><div>Middle</div><div>Ring</div><div>Little</div><div>Turn</div></div>
 <p id="values"></p>
 <div class="actions"><button id="connect">Connect</button><button id="start">Start camera</button></div>
+<div class="actions"><button id="lock">🔒 Arm locked (tap to unlock)</button></div>
 </main>
 <script type="module" src="app.js"></script>
 </body></html>
